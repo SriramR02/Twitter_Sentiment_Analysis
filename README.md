@@ -25,6 +25,7 @@ Twitter Sentiment Analysis is a project that analyzes the sentiment of tweets. I
 
 ## Features
 - Analyze sentiment of tweets in real-time
+- Upload TweetClaw JSON, JSONL, NDJSON, or CSV exports for batch analysis
 - Visualize sentiment distribution
 - Interactive web interface
 - RESTful API for sentiment analysis
@@ -58,6 +59,8 @@ Twitter Sentiment Analysis is a project that analyzes the sentiment of tweets. I
     ```
 
 3. Open your browser and go to `http://localhost:8501` to access the Streamlit interface.
+
+4. Use the `Batch Upload` page to analyze a TweetClaw export. The app extracts tweet text from common export fields, predicts sentiment for each row, and lets you download the results as CSV.
 
 ---
 
