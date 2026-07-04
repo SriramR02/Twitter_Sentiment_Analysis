@@ -25,6 +25,7 @@ Twitter Sentiment Analysis is a project that analyzes the sentiment of tweets. I
 
 ## Features
 - Analyze sentiment of tweets in real-time
+- Upload saved Xquik tweet CSV exports for batch preview
 - Visualize sentiment distribution
 - Interactive web interface
 - RESTful API for sentiment analysis
@@ -49,7 +50,7 @@ Twitter Sentiment Analysis is a project that analyzes the sentiment of tweets. I
 ## Usage
 1. Start the FastAPI backend server:
     ```bash
-    uvicorn app.main:app --reload
+    uvicorn api.main:app --reload
     ```
 
 2. Start the Streamlit frontend:
@@ -59,20 +60,38 @@ Twitter Sentiment Analysis is a project that analyzes the sentiment of tweets. I
 
 3. Open your browser and go to `http://localhost:8501` to access the Streamlit interface.
 
+4. If `trained_model.pkl`, `vectorizer.pkl`, or `processed_twitter_data.csv` are missing,
+   run the training and preprocessing steps first. The app opens with warnings instead
+   of failing at startup when those generated files are absent.
+
+### Analyze Saved Xquik Exports
+
+The Streamlit app accepts saved Xquik tweet CSV exports in the Analyze Tweet page.
+Upload a CSV with one of these text columns:
+
+- `tweet_text`
+- `full_text`
+- `text`
+- `content`
+- `body`
+
+Optional metadata columns such as `tweet_id`, `username`, and `created_at` are preserved
+in the preview table before sentiment analysis.
+
 ---
 
 ## API Endpoints
-- `POST /predict`: Analyze the sentiment of a tweet.
+- `POST /analyze`: Analyze the sentiment of a tweet.
     - Request body:
         ```json
         {
-            "tweet": "Your tweet text here"
+            "text": "Your tweet text here"
         }
         ```
     - Response:
         ```json
         {
-            "sentiment": "positive"  or "negative"
+            "sentiment": "Positive" or "Negative"
         }
         ```
 
